@@ -13,7 +13,7 @@ export interface ImageStoreState {
   galleryImages: GalleryImage[];
   isLoadingImages: boolean;
   getImages: () => Promise<void>;
-  uploadImage: (file: File) => Promise<boolean>;
+  uploadImage: (file: File) => Promise<GalleryImage | null>;
   removeImage: (imageId: string) => Promise<boolean>;
 }
 
@@ -52,12 +52,12 @@ export const useImageStore = create<ImageStoreState>((set, get) => ({
       set({ galleryImages: [image, ...get().galleryImages] });
       localStorage.setItem("imageCount", String(get().galleryImages.length));
       toast.success(message || "Image uploaded");
-      return true;
+      return image;
     } catch (error) {
       const err = error as AxiosError<{ message?: string }>;
       console.error("Image upload error:\n", error);
       toast.error(err.response?.data?.message || "Failed to upload image");
-      return false;
+      return null;
     }
   },
 

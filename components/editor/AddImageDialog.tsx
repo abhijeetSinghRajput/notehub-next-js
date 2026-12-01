@@ -21,7 +21,7 @@ const AddImageDialog = ({ editor }: { editor: Editor }) => {
       }
       closeDialog("openImageDialog");
     },
-    [editor],
+    [editor, closeDialog],
   );
 
   return (
