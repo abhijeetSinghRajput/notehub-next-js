@@ -35,6 +35,7 @@ import Link from "@tiptap/extension-link";
 import MathExtension from "@tiptap/extension-mathematics";
 
 import { ResizableImageExtension } from "../ResizableImageExtension";
+import { ImageUploadExtension } from "../ImageUploadExtension";
 
 import { createLowlight } from "lowlight";
 import javascript from "highlight.js/lib/languages/javascript";
@@ -1009,6 +1010,7 @@ export const extensions = [
     },
   }),
   ResizableImageExtension,
+  ImageUploadExtension,
   MathExtension.configure({
     blockOptions: {
       onClick: (node: any, pos: number) => {
